@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sizzlers Steakhouse & Pub Diani | Best Steaks in Diani Beach</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- JSON-LD Restaurant Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Sizzlers Steakhouse and Pub Diani",
+  "servesCuisine":["Steakhouse","Nyama Choma","Pub Food"],
+  "priceRange":"$$",
+  "openingHours":"Mo-Su 09:00-03:00",
+  "address":{"@type":"PostalAddress","streetAddress":"Diani Bazaar, Diani Beach Rd","addressLocality":"Diani Beach","addressCountry":"KE"},
+  "telephone":"+254720835597",
+  "url":"https://www.sizzlerssteakhousediani.co.ke"
+}
+</script>
+
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root {
+  --charcoal:   #1A1A1A;
+  --charcoal2:  #141414;
+  --surface:    #222222;
+  --card:       #1E1E1E;
+  --red:        #9C2A2A;
+  --red-h:      #B03030;
+  --gold:       #D4A017;
+  --gold-dim:   rgba(212,160,23,0.15);
+  --emerald:    #028A0F;
+  --emerald-h:  #03A012;
+  --white:      #F5F0EA;
+  --muted:      #7A7470;
+  --muted2:     #B8B0A8;
+  --border:     rgba(212,160,23,0.12);
+  --border-red: rgba(156,42,42,0.2);
+  --serif:      'Playfair Display', Georgia, serif;
+  --sans:       'Montserrat', sans-serif;
+  --r:          3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--charcoal);
+  color: var(--white);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; object-fit: cover; }
+input, select, textarea, button { font-family: var(--sans); }
+
+/* ═══ TYPOGRAPHY HELPERS ═══ */
+.eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: var(--gold); display: block;
+}
+.serif-h { font-family: var(--serif); font-weight: 900; line-height: 1.08; }
+.serif-h.italic { font-style: italic; }
+.body-txt { font-size: 15px; color: var(--muted2); line-height: 1.85; }
+.center { text-align: center; }
+
+/* ═══ KEYLINES ═══ */
+.kl-gold { width: 50px; height: 1px; background: var(--gold); }
+.kl-gold.center { margin: 0 auto; }
+.kl-full { width: 100%; height: 1px; background: var(--border); }
+.section-gap { height: 90px; } /* 80-100px blackspace between sections */
+
+/* ═══ BUTTONS ═══ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  font-family: var(--sans); font-size: 13px; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  border: none; cursor: pointer; border-radius: var(--r);
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 0.2s, background 0.2s;
+}
+.btn:active { filter: brightness(1.15); }
+.btn-block { width: 100%; }
+.btn-red    { background: var(--red);     color: #fff; }
+.btn-emerald{ background: var(--emerald); color: #fff; }
+.btn-gold-outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+.btn-red-outline  { background: transparent; color: var(--red);  border: 1.5px solid var(--red); }
+.btn-call   { background: rgba(212,160,23,0.08); color: var(--gold); border: 1.5px solid var(--gold); }
+.btn-lg     { height: 56px; font-size: 13px; }
+.btn-md     { height: 50px; font-size: 12px; }
+.btn-sm     { height: 44px; font-size: 11px; padding: 0 20px; }
+
+/* ═══════════════════════════════════════
+   STICKY HEADER
+═══════════════════════════════════════ */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(20,20,20,0.97);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  height: 64px; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo-wrap { display: flex; flex-direction: column; }
+.logo-name { font-family: var(--serif); font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+.logo-name span { color: var(--red); }
+.logo-sub  { font-size: 7.5px; font-weight: 700; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); margin-top: 1px; }
+.header-right { display: flex; align-items: center; gap: 10px; }
+.header-book { height: 38px; padding: 0 18px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border: none; border-radius: var(--r); cursor: pointer; white-space: nowrap; }
+.header-tel  { display: none; } /* hidden on mobile, shown desktop */
+
+/* Desktop header */
+@media(min-width:768px){
+  header { padding: 0 48px; height: 72px; }
+  .logo-name { font-size: 24px; }
+  .header-tel { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted2); }
+  .header-tel a { color: var(--gold); font-weight: 700; }
+  .header-book { height: 42px; padding: 0 24px; font-size: 12px; }
+}
+@media(min-width:1280px){ header { padding: 0 80px; } }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+.hero {
+  position: relative; min-height: 92vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 48px; overflow: hidden;
+}
+.hero-img {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-img img { width:100%; height:100%; object-fit:cover; object-position: center 35%; }
+/* Radial glow behind the steak */
+.hero-glow {
+  position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse 60% 55% at 55% 38%, rgba(212,160,23,0.09) 0%, transparent 65%);
+}
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(20,20,20,0.38) 0%,
+    rgba(20,20,20,0.5) 35%,
+    rgba(20,20,20,0.82) 65%,
+    rgba(20,20,20,0.97) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 3;
+  padding: 0 22px;
+  max-width: 580px;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(2,138,15,0.5); border-radius: 20px;
+  background: rgba(2,138,15,0.1); padding: 5px 14px;
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: #4CAF50; margin-bottom: 20px;
+}
+.hero-dot { width:7px;height:7px;border-radius:50%;background:#028A0F;animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.2;}}
+
+.hero h1 {
+  font-family: var(--serif); font-size: 36px; font-weight: 900; line-height: 1.07;
+  margin-bottom: 16px;
+  text-shadow: 0 2px 24px rgba(0,0,0,0.7);
+}
+.hero h1 em { display:block; font-style:italic; color: var(--gold); }
+.hero h2 {
+  font-family: var(--sans); font-size: 14px; font-weight: 400; line-height: 1.75;
+  color: var(--muted2); margin-bottom: 30px;
+  text-shadow: 0 1px 12px rgba(0,0,0,0.6);
+}
+.hero-ctas { display:flex; flex-direction:column; gap:12px; }
+.hero-ctas .btn-wa { height:56px; font-size:14px; }
+.hero-split { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hero-split .btn { height:50px; }
+
+@media(min-width:768px){
+  .hero { min-height: 95vh; padding-bottom:72px; justify-content: center; }
+  .hero-content { padding: 0 48px; max-width:680px; }
+  .hero h1 { font-size:52px; }
+  .hero h2 { font-size:16px; }
+  .hero-ctas { max-width:460px; }
+}
+@media(min-width:1280px){
+  .hero-content { padding: 0 80px; max-width:760px; }
+  .hero h1 { font-size:66px; }
+}
+
+/* ═══════════════════════════════════════
+   TRUST / VALIDATION BAR
+═══════════════════════════════════════ */
+.trust-bar {
+  background: var(--charcoal);
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 20px 22px;
+  display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0;
+  align-items: center;
+}
+.trust-sep { background: rgba(212,160,23,0.3); height: 44px; width: 1px; }
+.trust-col {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 0 16px; cursor: pointer; text-decoration: none;
+}
+.trust-logo { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(245,240,234,0.55); }
+.trust-stars { color: #D4A017; font-size: 15px; letter-spacing: 2px; }
+.trust-score { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--white); }
+.trust-label { font-size: 10px; color: var(--muted2); font-weight: 500; text-align:center; }
+.trust-tag   { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform:uppercase; color: var(--gold); }
+
+@media(min-width:768px){
+  .trust-bar { max-width:700px; margin:0 auto; width:100%; border-left:1px solid var(--gold); border-right:1px solid var(--gold); border-radius:0 0 var(--r) var(--r); }
+}
+
+/* ═══════════════════════════════════════
+   SECTION WRAPPER
+═══════════════════════════════════════ */
+.section { padding: 90px 22px; }
+.section.surface { background: var(--surface); }
+.section.charcoal { background: var(--charcoal); }
+.section-header { display:flex; flex-direction:column; gap:14px; margin-bottom:40px; }
+.section-header.center { align-items:center; }
+
+/* ═══════════════════════════════════════
+   SIZZLING SPECIALS
+═══════════════════════════════════════ */
+.specials-stack { display:flex; flex-direction:column; gap:0; }
+.special-divider { height:1px; background: var(--border); }
+
+.special-card {
+  position: relative; overflow: hidden;
+  background: var(--card);
+}
+.sc-img {
+  width: 100%; aspect-ratio: 16/8;
+  position: relative; overflow: hidden;
+  background: #120c06;
+}
+.sc-img img { width:100%;height:100%;object-fit:cover;object-position:center; transition:transform 0.5s ease; }
+.special-card:hover .sc-img img { transform:scale(1.03); }
+/* Radial glow on each steak card */
+.sc-img::before {
+  content:''; position:absolute; inset:0; z-index:1;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212,160,23,0.07) 0%, transparent 70%);
+}
+.sc-img::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:55%; z-index:2;
+  background: linear-gradient(to top, rgba(20,20,20,0.92) 0%, transparent 100%);
+}
+.sc-badge {
+  position:absolute; top:14px; left:14px; z-index:3;
+  background: var(--red); color:#fff; font-size:8px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; padding:4px 10px; border-radius:1px;
+}
+.sc-body { padding:24px 22px 28px; border-bottom: 1px solid var(--border-red); }
+.sc-num { font-size:9px; font-weight:700; letter-spacing:3px; color: var(--gold); margin-bottom:6px; }
+.sc-name { font-family: var(--serif); font-size:22px; font-weight:700; color:var(--white); margin-bottom:4px; line-height:1.2; }
+.sc-weight { font-size:11px; color:var(--muted); margin-bottom:14px; }
+.sc-hook { font-size:13px; color:var(--muted2); line-height:1.7; margin-bottom:20px; font-style:italic; }
+.sc-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.sc-price { font-family: var(--serif); font-size:28px; font-weight:700; color:var(--gold); }
+.sc-price sub { font-family:var(--sans); font-size:11px; color:var(--muted); font-weight:500; }
+.sc-cta { height:48px; padding:0 22px; }
+.sc-menu-link { display:block; text-align:center; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); margin-top:14px; padding-top:14px; border-top:1px solid var(--border); }
+
+@media(min-width:768px){
+  .specials-stack { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); }
+  .special-divider { display:none; }
+  .sc-img { aspect-ratio:1/1; }
+  .special-card { background:var(--card); }
+}
+@media(min-width:1280px){
+  .sc-name { font-size:26px; }
+  .sc-img { aspect-ratio:4/3; }
+}
+
+/* ═══════════════════════════════════════
+   OUR STORY
+═══════════════════════════════════════ */
+.story-img {
+  width:100%; aspect-ratio:16/10; border-radius:var(--r); overflow:hidden;
+  position:relative; margin-bottom:36px;
+  box-shadow: 0 0 60px rgba(212,160,23,0.06), 0 30px 60px rgba(0,0,0,0.5);
+}
+.story-img img { width:100%;height:100%;object-fit:cover;object-position:center; }
+.story-img::after {
+  content:''; position:absolute; inset:0;
+  background: radial-gradient(ellipse 80% 70% at 60% 50%, rgba(212,160,23,0.05) 0%, transparent 70%);
+}
+.story-text { max-width:620px; }
+.story-text h2 { font-family:var(--serif); font-size:32px; font-weight:900; font-style:italic; color:var(--white); margin:16px 0 20px; line-height:1.12; }
+.story-text p  { font-size:15px; color:var(--muted2); line-height:1.9; text-align:center; }
+
+@media(min-width:768px){
+  .story-layout { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .story-img { aspect-ratio:4/5; margin-bottom:0; }
+  .story-text p { text-align:left; }
+  .story-text h2 { font-size:40px; }
+}
+@media(min-width:1280px){
+  .story-layout { grid-template-columns:5fr 4fr; gap:80px; }
+  .story-text h2 { font-size:50px; }
+}
+
+/* ═══════════════════════════════════════
+   MENU CATEGORIES
+═══════════════════════════════════════ */
+.menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--border); margin-bottom:28px; }
+.menu-tile {
+  position:relative; aspect-ratio:1/1; overflow:hidden; cursor:pointer;
+  background:#111; display:flex; align-items:flex-end;
+  -webkit-tap-highlight-color:transparent;
+}
+.menu-tile img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover; transition:transform 0.4s; }
+.menu-tile:hover img { transform:scale(1.06); }
+.menu-tile::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(20,20,20,0.88) 0%, rgba(20,20,20,0.3) 60%, transparent 100%);
+  z-index:1;
+}
+.mt-label {
+  position:relative; z-index:2; padding:14px 14px 16px; width:100%;
+}
+.mt-name { font-family:var(--serif); font-size:14px; font-weight:700; color:#fff; line-height:1.2; margin-bottom:2px; }
+.mt-tag  { font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); }
+
+@media(min-width:768px){
+  .menu-grid { grid-template-columns:repeat(3,1fr); }
+  .menu-tile { aspect-ratio:4/3; }
+  .mt-name { font-size:18px; }
+}
+@media(min-width:1280px){
+  .menu-grid { grid-template-columns:repeat(6,1fr); }
+  .menu-tile { aspect-ratio:2/3; }
+}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS / UGC GRID
+═══════════════════════════════════════ */
+.ugc-grid { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-bottom:28px; }
+.ugc-card {
+  position:relative; overflow:hidden; background:#111;
+  aspect-ratio:1/1; cursor:pointer;
+}
+.ugc-card img { width:100%;height:100%;object-fit:cover;transition:transform 0.4s; }
+.ugc-card:hover img { transform:scale(1.05); }
+.ugc-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(20,20,20,0.85) 0%, rgba(20,20,20,0.1) 50%, transparent 100%); z-index:1; }
+.ugc-info { position:absolute; bottom:0; left:0; right:0; z-index:2; padding:12px 12px 14px; }
+.ugc-platform { font-size:10px; margin-bottom:4px; }
+.ugc-quote { font-family:var(--serif); font-size:11px; font-style:italic; color:rgba(245,240,234,0.9); line-height:1.4; }
+.ugc-author { font-size:9px; font-weight:700; letter-spacing:1px; color:var(--gold); margin-top:4px; }
+.ugc-link { display:block; text-align:center; font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); }
+
+@media(min-width:768px){
+  .ugc-grid { grid-template-columns:repeat(4,1fr); }
+  .ugc-card { aspect-ratio:3/4; }
+}
+
+/* ═══════════════════════════════════════
+   RESERVATION FORM
+═══════════════════════════════════════ */
+.reservation-section {
+  position:relative; overflow:hidden; padding:90px 22px;
+}
+.res-bg-img { position:absolute; inset:0; z-index:0; }
+.res-bg-img img { width:100%;height:100%;object-fit:cover; object-position:center 40%; }
+.res-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(160deg, rgba(20,20,20,0.96) 0%, rgba(20,20,20,0.92) 100%); }
+.res-content { position:relative; z-index:2; max-width:600px; }
+.res-content h2 { font-family:var(--serif); font-size:34px; font-weight:900; line-height:1.1; margin:16px 0 10px; }
+.res-content h2 em { font-style:italic; color:var(--gold); }
+.res-sub { font-size:14px; color:var(--muted2); margin-bottom:36px; line-height:1.7; }
+.form-card {
+  background:rgba(20,18,16,0.85); border:1px solid var(--border);
+  border-top:2px solid var(--gold); border-radius:var(--r);
+  padding:30px 22px; backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.f-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+.f-label { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); }
+.f-input {
+  background:rgba(10,8,6,0.7); border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--r); padding:13px 14px; color:var(--white);
+  font-size:14px; width:100%; transition:border-color 0.2s;
+}
+.f-input:focus { outline:none; border-color:rgba(212,160,23,0.45); }
+.f-input::placeholder { color:rgba(138,132,128,0.4); }
+select.f-input { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4A017' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 14px center; }
+select.f-input option { background:#1A1A1A; color:#fff; }
+textarea.f-input { resize:none; min-height:90px; }
+.form-submit { width:100%; height:54px; margin-top:6px; }
+.form-privacy { font-size:10px; color:var(--muted); text-align:center; margin-top:12px; line-height:1.6; }
+.form-or { text-align:center; font-size:11px; color:var(--muted); margin:20px 0 14px; letter-spacing:1px; }
+
+/* Thank you overlay */
+.ty-overlay {
+  display:none; position:fixed; inset:0; z-index:9998;
+  background:rgba(10,8,6,0.97);
+  align-items:center; justify-content:center;
+  padding:20px; overflow-y:auto;
+}
+.ty-overlay.active { display:flex; }
+.ty-box {
+  width:100%; max-width:420px;
+  background:var(--card); border:1px solid var(--border);
+  border-top:3px solid var(--gold);
+  border-radius:var(--r); overflow:hidden;
+}
+/* Header band */
+.ty-header {
+  background:linear-gradient(135deg, rgba(156,42,42,0.18) 0%, rgba(212,160,23,0.08) 100%);
+  border-bottom:1px solid var(--border);
+  padding:28px 24px 22px; text-align:center;
+}
+.ty-icon { font-size:44px; margin-bottom:12px; }
+.ty-header h3 { font-family:var(--serif); font-size:24px; font-weight:900; color:var(--white); margin-bottom:6px; line-height:1.15; }
+.ty-header p  { font-size:13px; color:var(--muted2); line-height:1.7; }
+/* Details card */
+.ty-details { padding:22px 24px; border-bottom:1px solid var(--border); }
+.ty-details-title { font-size:9px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+.ty-row { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+.ty-row:last-child { border-bottom:none; }
+.ty-row-lbl { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); flex-shrink:0; }
+.ty-row-val { font-size:13px; color:var(--white); font-weight:600; text-align:right; }
+/* ETA band */
+.ty-eta {
+  background:rgba(2,138,15,0.08); border-bottom:1px solid rgba(2,138,15,0.15);
+  padding:14px 24px; display:flex; align-items:center; gap:12px;
+}
+.ty-eta-icon { font-size:22px; flex-shrink:0; }
+.ty-eta-text { font-size:12px; color:var(--muted2); line-height:1.6; }
+.ty-eta-text strong { color:#4CAF50; }
+/* Footer actions */
+.ty-actions { padding:20px 24px; display:flex; flex-direction:column; gap:10px; }
+.ty-close { height:46px; padding:0 24px; font-size:11px; }
+
+@media(min-width:768px){
+  .reservation-section { padding:90px 48px; }
+  .res-content { max-width:700px; }
+  .res-content h2 { font-size:44px; }
+}
+@media(min-width:1280px){
+  .reservation-section { padding:90px 80px; }
+}
+
+/* ═══════════════════════════════════════
+   LOCATION
+═══════════════════════════════════════ */
+.map-placeholder {
+  width:100%; aspect-ratio:16/10; border-radius:var(--r);
+  background:#0D0D0D; border:1px solid var(--border);
+  position:relative; overflow:hidden; margin-bottom:28px;
+}
+/* Night-mode styled map grid */
+.map-grid { position:absolute; inset:0;
+  background:
+    repeating-linear-gradient(0deg, rgba(212,160,23,0.03) 0px, rgba(212,160,23,0.03) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(90deg, rgba(212,160,23,0.03) 0px, rgba(212,160,23,0.03) 1px, transparent 1px, transparent 40px);
+}
+/* Road system */
+.map-road { position:absolute; }
+.mr-h { left:0; right:0; height:3px; }
+.mr-v { top:0; bottom:0; width:3px; }
+.mr-1 { top:42%; background:rgba(50,42,36,0.9); }
+.mr-2 { top:65%; background:rgba(50,42,36,0.7); }
+.mr-3 { left:28%; background:rgba(50,42,36,0.85); }
+.mr-4 { left:62%; background:rgba(50,42,36,0.7); }
+/* Road labels */
+.map-road-lbl { position:absolute; font-size:8px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(212,160,23,0.4); }
+.mrl-1 { top:33%; left:35%; }
+.mrl-2 { top:68%; left:65%; }
+/* Pin */
+.map-pin-wrap { position:absolute; top:50%; left:50%; transform:translate(-50%,-60%); display:flex; flex-direction:column; align-items:center; gap:8px; z-index:2; }
+.map-pin {
+  width:18px; height:18px; border-radius:50%; background:var(--red);
+  box-shadow:0 0 0 6px rgba(156,42,42,0.2), 0 0 0 12px rgba(156,42,42,0.08);
+  animation:pin-pulse 2.5s ease-in-out infinite;
+}
+@keyframes pin-pulse{0%,100%{box-shadow:0 0 0 6px rgba(156,42,42,0.2),0 0 0 12px rgba(156,42,42,0.08);}50%{box-shadow:0 0 0 10px rgba(156,42,42,0.15),0 0 0 20px rgba(156,42,42,0.05);}}
+.map-tooltip { background:rgba(20,18,16,0.95); border:1px solid var(--border); border-radius:var(--r); padding:10px 16px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+.mt-n { font-family:var(--serif); font-size:13px; font-weight:700; color:var(--gold); display:block; margin-bottom:2px; }
+.mt-a { font-size:10px; color:var(--muted2); }
+.map-dev-note { position:absolute; bottom:10px; right:12px; font-size:8px; color:rgba(255,255,255,0.15); letter-spacing:1px; font-weight:600; }
+
+.logistics-grid { display:flex; flex-direction:column; gap:1px; background:var(--border); border-radius:var(--r); overflow:hidden; margin-bottom:28px; }
+.logistic-row { background:var(--card); padding:18px 18px; display:flex; align-items:flex-start; gap:16px; }
+.lr-icon { font-size:20px; flex-shrink:0; margin-top:1px; }
+.lr-lbl  { font-size:9px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+.lr-val  { font-size:14px; color:var(--muted2); line-height:1.65; }
+.lr-val strong { color:var(--white); }
+.lr-val a      { color:var(--gold); font-weight:700; }
+
+.loc-cta-primary { margin-bottom:12px; }
+.loc-cta-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+@media(min-width:768px){
+  .map-placeholder { aspect-ratio:21/9; }
+  .loc-layout { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .loc-cta-primary { width:100%; }
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background:var(--charcoal2); border-top:1px solid var(--border);
+  padding:60px 22px 32px;
+}
+.footer-inner { max-width:1200px; margin:0 auto; }
+.footer-top { display:flex; flex-direction:column; gap:32px; margin-bottom:40px; }
+.footer-brand .f-logo-name { font-family:var(--serif); font-size:22px; font-weight:900; color:var(--white); }
+.footer-brand .f-logo-name span { color:var(--gold); }
+.footer-brand .f-logo-sub { font-size:8px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:rgba(212,160,23,0.6); margin-bottom:14px; display:block; margin-top:2px; }
+.footer-tagline { font-family:var(--serif); font-style:italic; font-size:14px; color:var(--muted); line-height:1.65; margin-bottom:20px; max-width:280px; }
+.footer-socials { display:flex; gap:10px; }
+.soc { width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:16px; cursor:pointer; color:var(--muted2); transition:border-color 0.2s; }
+.soc:hover { border-color:var(--gold); color:var(--gold); }
+.footer-nav h4, .footer-contact h4 { font-size:10px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:16px; }
+.footer-nav ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-nav ul a { font-size:13px; color:var(--muted2); transition:color 0.2s; }
+.footer-nav ul a:hover { color:var(--gold); }
+.footer-contact address { font-style:normal; font-size:13px; color:var(--muted2); line-height:2; }
+.footer-contact address a { color:var(--gold); font-weight:600; }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.05); padding-top:24px; display:flex; flex-direction:column; gap:8px; }
+.footer-copy { font-size:11px; color:rgba(138,132,128,0.5); }
+.footer-agency { font-size:11px; color:rgba(138,132,128,0.4); }
+.footer-agency a { color:rgba(212,160,23,0.5); font-weight:600; }
+.footer-domain { font-size:10px; color:rgba(138,132,128,0.35); letter-spacing:0.5px; }
+
+@media(min-width:768px){
+  footer { padding:72px 48px 36px; }
+  .footer-top { flex-direction:row; gap:60px; }
+  .footer-brand { flex:1.5; }
+  .footer-bottom { flex-direction:row; justify-content:space-between; align-items:center; }
+}
+@media(min-width:1280px){
+  footer { padding:80px 80px 40px; }
+  .footer-top { gap:80px; }
+}
+
+/* ═══════════════════════════════════════
+   FLOATING ACTION BUTTONS
+═══════════════════════════════════════ */
+.fabs {
+  position:fixed; bottom:26px; right:18px; z-index:9999;
+  display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+}
+.fab {
+  width:52px; height:52px; border-radius:50%; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+  -webkit-tap-highlight-color:transparent; box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+.fab-wa   { background:var(--emerald); animation:fab-glow-g 3s ease-in-out infinite; }
+.fab-call { background:var(--gold); }
+.fab-label {
+  position:absolute; right:60px;
+  background:var(--charcoal2); border:1px solid var(--border);
+  border-radius:20px; padding:4px 12px; font-size:10px; font-weight:600; color:var(--muted2); white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity 0.2s;
+}
+.fabs:hover .fab-label { opacity:1; }
+@keyframes fab-glow-g{0%,100%{box-shadow:0 4px 20px rgba(2,138,15,0.35);}50%{box-shadow:0 4px 30px rgba(2,138,15,0.55),0 0 0 8px rgba(2,138,15,0.08);}}
+
+/* ═══════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════ */
+.domain-bar { background:var(--charcoal2); border-bottom:1px solid rgba(255,255,255,0.04); padding:6px 20px; font-size:10px; color:var(--muted); font-family:monospace; letter-spacing:0.5px; }
+.domain-bar span { color:rgba(212,160,23,0.6); }
+
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+   BROWSER BAR (MOCKUP)
+════════════════════════════════════ -->
+<div class="domain-bar">🔒 <span>www.sizzlerssteakhousediani.co.ke</span></div>
+
+<!-- ════════════════════════════════════
+   STICKY HEADER
+════════════════════════════════════ -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-name"><span>Sizzlers</span></div>
+    <div class="logo-sub">Steakhouse &amp; Pub · Diani</div>
+  </div>
+  <div class="header-right">
+    <div class="header-tel"><a href="tel:+254720835597">+254 720 835 597</a></div>
+    <button class="header-book" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════
+   1. HERO
+════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-img">
+    <img
+      src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=90&auto=format&fit=crop&crop=center"
+      alt="Perfectly seared Aged Angus steak sizzling on cast iron – Sizzlers Steakhouse Diani"
+      loading="eager"
+    >
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="hero-dot"></span>Open Now · Until 3:00 AM</div>
+    <h1>The Best Steaks<br>in Diani – <em>Sizzlers<br>Steakhouse &amp; Pub</em></h1>
+    <h2>Aged Angus Beef, Authentic Nyama Choma &amp; Craft Cocktails. Experience the #1 Rated Steakhouse in Diani Beach. Open until 3 AM.</h2>
+    <div class="hero-ctas">
+      <a href="https://wa.me/254720835597?text=Hi+Sizzlers!+I%27m+looking+at+your+menu+on+the+website+and+would+like+to+check+availability+for+a+table.+Please+let+me+know+the+next+steps!" class="btn btn-emerald btn-block btn-wa btn-lg">
+        💬 &nbsp;WhatsApp to Book
+      </a>
+      <div class="hero-split">
+        <a href="#menu" class="btn btn-gold-outline">🍽 &nbsp;View Menu</a>
+        <a href="tel:+254720835597" class="btn btn-gold-outline">📞 &nbsp;Call Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+   2. TRUST / VALIDATION BAR
+════════════════════════════════════ -->
+<div class="trust-bar">
+  <a href="https://www.google.com/maps/search/Sizzlers+Steakhouse+Diani" target="_blank" rel="noopener" class="trust-col">
+    <span class="trust-logo">Google</span>
+    <span class="trust-stars">★★★★★</span>
+    <span class="trust-score">4.8 / 5</span>
+    <span class="trust-label">200+ Verified Reviews</span>
+  </a>
+  <div class="trust-sep"></div>
+  <a href="https://www.tripadvisor.com" target="_blank" rel="noopener" class="trust-col">
+    <span class="trust-logo">TripAdvisor</span>
+    <span class="trust-stars">★★★★★</span>
+    <span class="trust-tag">#1 Steakhouse in Diani</span>
+    <span class="trust-label">"Excellent" Rating</span>
+  </a>
+</div>
+
+<!-- ════════════════════════════════════
+   3. SIZZLING HOUSE SPECIALS
+════════════════════════════════════ -->
+<section class="section surface" id="specials">
+  <div class="section-header center">
+    <span class="eyebrow">Chef's Showcase</span>
+    <div class="kl-gold center"></div>
+    <h2 class="serif-h" style="font-size:32px;">Sizzling <em class="italic">House Specials</em></h2>
+    <p class="body-txt center" style="max-width:440px;margin:0 auto;">Three signature cuts. Aged 28 days. Served sizzling.</p>
+  </div>
+
+  <div class="specials-stack">
+
+    <!-- SPECIAL 1: BEEF FILLET -->
+    <div class="special-card">
+      <div class="sc-img">
+        <span class="sc-badge">Crown Jewel</span>
+        <img
+          src="https://images.unsplash.com/photo-1558030006-450675393462?w=900&q=88&auto=format&fit=crop&crop=entropy"
+          alt="Sizzling Aged Angus Beef Fillet 250g – perfectly seared, medium-rare"
+          loading="lazy"
+        >
+      </div>
+      <div class="sc-body">
+        <div class="sc-num">01 / House Special</div>
+        <div class="sc-name">Aged Angus Beef Fillet</div>
+        <div class="sc-weight">250g · Aged 28 Days</div>
+        <p class="sc-hook">The crown jewel of our cuts. Lean, buttery-tender, and aged for 28 days to enhance its sophisticated, deeply nuanced flavour profile.</p>
+        <div class="sc-footer">
+          <div class="sc-price"><sub>KSh</sub> 2,400</div>
+          <button class="btn btn-red sc-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve Your Cut</button>
+        </div>
+        <a href="#menu" class="sc-menu-link">View Full Menu ↓</a>
+      </div>
+    </div>
+
+    <div class="special-divider"></div>
+
+    <!-- SPECIAL 2: SIRLOIN -->
+    <div class="special-card">
+      <div class="sc-img">
+        <span class="sc-badge">Crowd Favourite</span>
+        <img
+          src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=900&q=88&auto=format&fit=crop&crop=entropy"
+          alt="Sizzling Aged Angus Sirloin Steak 250g with caramelised fat cap"
+          loading="lazy"
+        >
+      </div>
+      <div class="sc-body">
+        <div class="sc-num">02 / House Special</div>
+        <div class="sc-name">Aged Angus Sirloin Steak</div>
+        <div class="sc-weight">250g · Aged 28 Days</div>
+        <p class="sc-hook">A classic favourite with a signature fat cap that caramelises into a crispy, savory delight under our intense grill heat.</p>
+        <div class="sc-footer">
+          <div class="sc-price"><sub>KSh</sub> 1,700</div>
+          <button class="btn btn-red sc-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve Your Cut</button>
+        </div>
+        <a href="#menu" class="sc-menu-link">View Full Menu ↓</a>
+      </div>
+    </div>
+
+    <div class="special-divider"></div>
+
+    <!-- SPECIAL 3: T-BONE -->
+    <div class="special-card">
+      <div class="sc-img">
+        <span class="sc-badge">Best of Both</span>
+        <img
+          src="https://images.unsplash.com/photo-1607116667981-ff3634e94c06?w=900&q=88&auto=format&fit=crop&crop=entropy"
+          alt="Sizzling Aged T-Bone Steak 350g – strip and fillet in one legendary cut"
+          loading="lazy"
+        >
+      </div>
+      <div class="sc-body">
+        <div class="sc-num">03 / House Special</div>
+        <div class="sc-name">Aged T-Bone Steak</div>
+        <div class="sc-weight">350g · Aged 28 Days</div>
+        <p class="sc-hook">The best of both worlds. A generous cut featuring the hearty strip and the tender fillet, aged to perfection and served sizzling.</p>
+        <div class="sc-footer">
+          <div class="sc-price"><sub>KSh</sub> 1,900</div>
+          <button class="btn btn-red sc-cta" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">Reserve Your Cut</button>
+        </div>
+        <a href="#menu" class="sc-menu-link">View Full Menu ↓</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+   4. OUR STORY
+════════════════════════════════════ -->
+<section class="section charcoal">
+  <div class="story-layout">
+    <div class="story-img">
+      <img
+        src="https://images.unsplash.com/photo-1514190051997-0f6f39ca5cde?w=800&q=85&auto=format&fit=crop&crop=center"
+        alt="Hand pouring rich Cabernet Sauvignon beside a glistening T-Bone at Sizzlers Diani"
+        loading="lazy"
+      >
+    </div>
+    <div class="story-text center">
+      <span class="eyebrow">Our Story</span>
+      <div class="kl-gold center" style="margin:14px auto 0;"></div>
+      <h2>The Art of<br>the Sizzle</h2>
+      <p>At Sizzlers, we honour the ritual of the grill. Our journey begins with premium Angus beef, aged for 28 days to unlock unparalleled depth and tenderness. Set against the vibrant backdrop of Diani Beach, we blend a sophisticated steakhouse aesthetic with the high-energy soul of a classic pub. From the first flame to the final bite, experience coastal dining redefined.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+   5. MENU CATEGORIES
+════════════════════════════════════ -->
+<section class="section surface" id="menu">
+  <div class="section-header center">
+    <span class="eyebrow">Explore</span>
+    <div class="kl-gold center"></div>
+    <h2 class="serif-h" style="font-size:30px;">Our <em class="italic">Full Menu</em></h2>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Tile 1: Sizzling Specials -->
+    <a href="#specials" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80&auto=format&fit=crop" alt="Sizzling Specials – Aged Angus steaks" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Sizzling Specials</div><div class="mt-tag">Aged Angus Cuts</div></div>
+    </a>
+    <!-- Tile 2: Main Dishes -->
+    <a href="#" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80&auto=format&fit=crop" alt="Main Dishes – Nyama Choma platter" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Main Dishes</div><div class="mt-tag">Nyama Choma &amp; More</div></div>
+    </a>
+    <!-- Tile 3: Snacks & Desserts -->
+    <a href="#" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?w=600&q=80&auto=format&fit=crop" alt="Snacks and Desserts" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Snacks &amp; Desserts</div><div class="mt-tag">Bitings &amp; Sweets</div></div>
+    </a>
+    <!-- Tile 4: Non-Alcoholic -->
+    <a href="#" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&q=80&auto=format&fit=crop" alt="Non-Alcoholic Drinks – Fresh juices and mocktails" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Non-Alcoholic</div><div class="mt-tag">Juices &amp; Mocktails</div></div>
+    </a>
+    <!-- Tile 5: Alcoholic Drinks -->
+    <a href="#" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&q=80&auto=format&fit=crop" alt="Craft Cocktails and drinks at Sizzlers pub" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Alcoholic Drinks</div><div class="mt-tag">Cocktails &amp; Craft Beers</div></div>
+    </a>
+    <!-- Tile 6: Special Orders -->
+    <a href="#" class="menu-tile">
+      <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=600&q=80&auto=format&fit=crop" alt="Special Orders – large group platters" loading="lazy">
+      <div class="mt-label"><div class="mt-name">Special Orders</div><div class="mt-tag">Groups &amp; Platters</div></div>
+    </a>
+  </div>
+
+  <a href="#" class="btn btn-gold-outline btn-block btn-md" style="max-width:380px;margin:0 auto;display:flex;">View Full Menu</a>
+</section>
+
+<!-- ════════════════════════════════════
+   6. GUEST TESTIMONIALS / UGC GRID
+════════════════════════════════════ -->
+<section class="section charcoal">
+  <div class="section-header center">
+    <span class="eyebrow">Our Reviews</span>
+    <div class="kl-gold center"></div>
+    <h2 class="serif-h" style="font-size:30px;">What Our Guests Are <em class="italic">Sizzling About</em></h2>
+  </div>
+
+  <div class="ugc-grid">
+    <div class="ugc-card">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80&auto=format&fit=crop&crop=center" alt="Guest photo – steak dinner at Sizzlers Diani" loading="lazy">
+      <div class="ugc-info">
+        <div class="ugc-platform">🌐 Google</div>
+        <p class="ugc-quote">"Best steak I've had in Kenya – the fillet was unreal."</p>
+        <div class="ugc-author">– @james_mwangi</div>
+      </div>
+    </div>
+    <div class="ugc-card">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&q=80&auto=format&fit=crop&crop=center" alt="Guest photo – restaurant ambiance at Sizzlers" loading="lazy">
+      <div class="ugc-info">
+        <div class="ugc-platform">📷 Instagram</div>
+        <p class="ugc-quote">"The atmosphere is everything. Came for dinner, stayed till 2 AM."</p>
+        <div class="ugc-author">– @sarah_ondiek</div>
+      </div>
+    </div>
+    <div class="ugc-card">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80&auto=format&fit=crop&crop=center" alt="Guest photo – cocktails at Sizzlers pub Diani" loading="lazy">
+      <div class="ugc-info">
+        <div class="ugc-platform">🌐 TripAdvisor</div>
+        <p class="ugc-quote">"The Aged Angus was incredible. Best meal in Diani!"</p>
+        <div class="ugc-author">– @TravelWithJane</div>
+      </div>
+    </div>
+    <div class="ugc-card">
+      <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=500&q=80&auto=format&fit=crop&crop=center" alt="Guest photo – Nyama Choma at Sizzlers" loading="lazy">
+      <div class="ugc-info">
+        <div class="ugc-platform">📷 Instagram</div>
+        <p class="ugc-quote">"Nyama Choma + cold Tusker = perfection. See you next weekend."</p>
+        <div class="ugc-author">– @diani_diaries</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://www.google.com/maps/search/Sizzlers+Steakhouse+Diani" target="_blank" rel="noopener" class="ugc-link">Read more on Google Reviews →</a>
+</section>
+
+<!-- ════════════════════════════════════
+   7. RESERVATION FORM
+════════════════════════════════════ -->
+<section class="reservation-section" id="reserve">
+  <div class="res-bg-img">
+    <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=1200&q=80&auto=format&fit=crop" alt="" aria-hidden="true" loading="lazy">
+  </div>
+  <div class="res-overlay"></div>
+  <div class="res-content">
+    <span class="eyebrow">Make a Reservation</span>
+    <div class="kl-gold" style="margin:14px 0 0;"></div>
+    <h2>Ready for<br>the <em>Sizzle?</em></h2>
+    <p class="res-sub">Secure your table at Diani's #1 steakhouse. We'll WhatsApp or call you within minutes to confirm.</p>
+
+    <div class="form-card">
+      <div class="f-group">
+        <label class="f-label" for="res-name">Full Name *</label>
+        <input class="f-input" id="res-name" type="text" placeholder="e.g. Amina Hassan" required>
+      </div>
+      <div class="form-row">
+        <div class="f-group">
+          <label class="f-label" for="res-phone">Phone / WhatsApp *</label>
+          <input class="f-input" id="res-phone" type="tel" placeholder="+254 7XX XXX XXX" required>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="res-party">Party Size *</label>
+          <select class="f-input" id="res-party" required>
+            <option value="" disabled selected>Select</option>
+            <option>1 Guest</option><option>2 Guests</option><option>4 Guests</option>
+            <option>6 Guests</option><option>8 Guests</option><option>10+ Guests</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="f-group">
+          <label class="f-label" for="res-date">Date *</label>
+          <input class="f-input" id="res-date" type="date" required>
+        </div>
+        <div class="f-group">
+          <label class="f-label" for="res-time">Preferred Time *</label>
+          <input class="f-input" id="res-time" type="time" required>
+        </div>
+      </div>
+      <div class="f-group">
+        <label class="f-label" for="res-preorder">Which cut are you eyeing? (Optional)</label>
+        <textarea class="f-input" id="res-preorder" placeholder="Let the kitchen know so we're ready for you…"></textarea>
+      </div>
+      <button class="btn btn-red btn-lg form-submit" onclick="submitForm()">Reserve Your Table</button>
+      <p class="form-privacy">🔒 Your details are used solely to confirm this reservation. No spam, ever.</p>
+    </div>
+
+    <div class="form-or">— or reach us directly —</div>
+    <a href="https://wa.me/254720835597?text=Hi+Sizzlers!+I%27d+like+to+book+a+table.+Please+let+me+know+the+next+steps!" class="btn btn-emerald btn-block btn-lg">💬 &nbsp;WhatsApp Us Now</a>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+   8. LOCATION, HOURS & MAP
+════════════════════════════════════ -->
+<section class="section charcoal" id="location">
+  <div class="section-header">
+    <span class="eyebrow">Our Diani Beach Location</span>
+    <div class="kl-gold"></div>
+    <h2 class="serif-h" style="font-size:30px;">Find the <em class="italic">Best Steaks</em></h2>
+    <p class="body-txt" style="max-width:520px;">Located at the heart of the Diani ecosystem. Join us for an upscale dining experience or a late-night sizzle at the pub.</p>
+  </div>
+
+  <div class="loc-layout">
+    <div>
+      <!-- Night-mode styled map placeholder -->
+      <div class="map-placeholder">
+        <div class="map-grid"></div>
+        <div class="map-road mr-h mr-1"></div>
+        <div class="map-road mr-h mr-2"></div>
+        <div class="map-road mr-v mr-3"></div>
+        <div class="map-road mr-v mr-4"></div>
+        <div class="map-road-lbl mrl-1">Diani Beach Road</div>
+        <div class="map-road-lbl mrl-2">Ukunda</div>
+        <div class="map-pin-wrap">
+          <div class="map-pin"></div>
+          <div class="map-tooltip">
+            <span class="mt-n">🥩 Sizzlers Steakhouse &amp; Pub</span>
+            <span class="mt-a">Diani Bazaar · Diani Beach Rd</span>
+          </div>
+        </div>
+        <div class="map-dev-note">[ DEV: Replace with Maps JS API Night Mode ]</div>
+      </div>
+
+      <div class="logistics-grid">
+        <div class="logistic-row">
+          <div class="lr-icon">📍</div>
+          <div>
+            <div class="lr-lbl">Address</div>
+            <div class="lr-val"><strong>Diani Bazaar, Diani Beach Rd</strong><br>Diani Beach, Kwale County, Kenya</div>
+          </div>
+        </div>
+        <div class="logistic-row">
+          <div class="lr-icon">🕐</div>
+          <div>
+            <div class="lr-lbl">Operating Hours</div>
+            <div class="lr-val"><strong>Open Daily: 9:00 AM – 3:00 AM</strong><br>Kitchen open late for the night owls</div>
+          </div>
+        </div>
+        <div class="logistic-row">
+          <div class="lr-icon">📞</div>
+          <div>
+            <div class="lr-lbl">Phone</div>
+            <div class="lr-val"><a href="tel:+254720835597">+254 720 835 597</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn btn-red btn-block btn-lg loc-cta-primary" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">📅 &nbsp;Reserve Your Table</button>
+      <div style="height:12px;"></div>
+      <div class="loc-cta-row">
+        <a href="https://wa.me/254720835597?text=Hi+Sizzlers!+I%27d+like+to+book+a+table." class="btn btn-emerald btn-md">💬 &nbsp;WhatsApp</a>
+        <a href="tel:+254720835597" class="btn btn-call btn-md">📞 &nbsp;Call for Directions</a>
+      </div>
+      <div style="height:16px;"></div>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=-4.296369,39.581924&destination_place_id=Sizzlers+Steak+House+Diani+Bazaar" target="_blank" rel="noopener" class="btn btn-gold-outline btn-block btn-md">🗺 &nbsp;Get Google Directions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="f-logo-name"><span>Sizzlers</span> Steakhouse &amp; Pub</div>
+        <span class="f-logo-sub">Diani Beach, Kenya</span>
+        <p class="footer-tagline">"Honouring the ritual of the grill. Diani's #1 steakhouse since day one."</p>
+        <div class="footer-socials">
+          <a href="#" class="soc" aria-label="Instagram" target="_blank">📷</a>
+          <a href="#" class="soc" aria-label="Facebook" target="_blank">f</a>
+          <a href="#" class="soc" aria-label="TikTok" target="_blank">▶</a>
+          <a href="#" class="soc" aria-label="YouTube" target="_blank">▶</a>
+          <a href="https://maps.google.com" class="soc" aria-label="Google My Business" target="_blank">G</a>
+          <a href="https://www.tripadvisor.com" class="soc" aria-label="TripAdvisor" target="_blank" rel="noopener">🦉</a>
+        </div>
+      </div>
+      <nav class="footer-nav">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#specials">House Specials</a></li>
+          <li><a href="#reserve">Reservations</a></li>
+          <li><a href="#">Our Reviews</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+      </nav>
+      <div class="footer-contact">
+        <h4>Contact</h4>
+        <address>
+          Diani Bazaar, Diani Beach Rd<br>
+          Diani Beach, Kenya<br><br>
+          <a href="tel:+254720835597">+254 720 835 597</a><br>
+          <a href="https://wa.me/254720835597">WhatsApp Us</a><br><br>
+          Open Daily: 9:00 AM – 3:00 AM
+        </address>
+      </div>
+    </div>
+    <div class="kl-full" style="margin-bottom:24px;"></div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Sizzlers Steakhouse &amp; Pub Diani. All Rights Reserved.</p>
+      <p class="footer-domain">www.sizzlerssteakhousediani.co.ke</p>
+      <p class="footer-agency">Strategic Digital Presence by <a href="#" target="_blank">Goldfish Marketing</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════
+   FLOATING ACTION BUTTONS
+════════════════════════════════════ -->
+<div class="fabs">
+  <a href="https://wa.me/254720835597?text=Hi+Sizzlers!+I%27m+on+your+website+and+would+like+to+book+a+table." class="fab fab-wa" aria-label="WhatsApp Us">💬</a>
+  <a href="tel:+254720835597" class="fab fab-call" aria-label="Call Us" style="font-size:20px;">📞</a>
+</div>
+
+<!-- ════════════════════════════════════
+   THANK YOU OVERLAY
+════════════════════════════════════ -->
+<div class="ty-overlay" id="ty-overlay">
+  <div class="ty-box">
+    <div class="ty-header">
+      <div class="ty-icon">🥩</div>
+      <h3>Reservation Received!</h3>
+      <p>Thank you — here's a summary of your booking request. A Sizzlers representative will reach out to confirm shortly.</p>
+    </div>
+
+    <div class="ty-details">
+      <div class="ty-details-title">Your Reservation Details</div>
+      <div class="ty-row"><span class="ty-row-lbl">Name</span><span class="ty-row-val" id="ty-name">—</span></div>
+      <div class="ty-row"><span class="ty-row-lbl">Phone</span><span class="ty-row-val" id="ty-phone">—</span></div>
+      <div class="ty-row"><span class="ty-row-lbl">Date</span><span class="ty-row-val" id="ty-date">—</span></div>
+      <div class="ty-row"><span class="ty-row-lbl">Time</span><span class="ty-row-val" id="ty-time">—</span></div>
+      <div class="ty-row"><span class="ty-row-lbl">Party Size</span><span class="ty-row-val" id="ty-party">—</span></div>
+      <div class="ty-row" id="ty-preorder-row"><span class="ty-row-lbl">Cut Interest</span><span class="ty-row-val" id="ty-preorder">—</span></div>
+    </div>
+
+    <div class="ty-eta">
+      <div class="ty-eta-icon">⏱</div>
+      <div class="ty-eta-text">Our team will <strong>WhatsApp or call you within 15–30 minutes</strong> to confirm your table. Please keep your phone handy.</div>
+    </div>
+
+    <div class="ty-actions">
+      <a id="ty-wa-link" href="#" class="btn btn-emerald btn-block btn-md" target="_blank">💬 &nbsp;View on WhatsApp</a>
+      <button class="btn btn-gold-outline btn-block ty-close" onclick="document.getElementById('ty-overlay').classList.remove('active')">Close &amp; Continue Browsing</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function submitForm(){
+  const name     = document.getElementById('res-name').value.trim();
+  const phone    = document.getElementById('res-phone').value.trim();
+  const party    = document.getElementById('res-party').value;
+  const dateVal  = document.getElementById('res-date').value;
+  const timeVal  = document.getElementById('res-time').value;
+  const preorder = document.getElementById('res-preorder').value.trim();
+
+  if(!name || !phone || !party || !dateVal || !timeVal){
+    alert('Please fill in all required fields to reserve your table.');
+    return;
+  }
+
+  /* ── Format date nicely ── */
+  const dateObj    = new Date(dateVal + 'T00:00:00');
+  const dateNice   = dateObj.toLocaleDateString('en-KE', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+  /* ── Format time nicely ── */
+  const [h, m]     = timeVal.split(':');
+  const hr         = parseInt(h);
+  const ampm       = hr >= 12 ? 'PM' : 'AM';
+  const hr12       = hr % 12 || 12;
+  const timeNice   = `${hr12}:${m} ${ampm}`;
+
+  /* ── Populate pop-up ── */
+  document.getElementById('ty-name').textContent  = name;
+  document.getElementById('ty-phone').textContent = phone;
+  document.getElementById('ty-date').textContent  = dateNice;
+  document.getElementById('ty-time').textContent  = timeNice;
+  document.getElementById('ty-party').textContent = party;
+
+  const preorderRow = document.getElementById('ty-preorder-row');
+  if(preorder){
+    document.getElementById('ty-preorder').textContent = preorder;
+    preorderRow.style.display = 'flex';
+  } else {
+    preorderRow.style.display = 'none';
+  }
+
+  /* ── Build WhatsApp message ── */
+  const preorderLine = preorder ? `%0A🥩 *Cut Interest:* ${encodeURIComponent(preorder)}` : '';
+  const waMsg =
+    `🍽 *NEW RESERVATION REQUEST*%0A` +
+    `━━━━━━━━━━━━━━━━━━━━━━%0A` +
+    `👤 *Name:* ${encodeURIComponent(name)}%0A` +
+    `📞 *Phone:* ${encodeURIComponent(phone)}%0A` +
+    `📅 *Date:* ${encodeURIComponent(dateNice)}%0A` +
+    `🕐 *Time:* ${encodeURIComponent(timeNice)}%0A` +
+    `👥 *Party Size:* ${encodeURIComponent(party)}` +
+    preorderLine +
+    `%0A━━━━━━━━━━━━━━━━━━━━━━%0A` +
+    `_Submitted via sizzlerssteakhousediani.co.ke_`;
+
+  document.getElementById('ty-wa-link').href = `https://wa.me/254720835597?text=${waMsg}`;
+
+  /* ── Show overlay ── */
+  document.getElementById('ty-overlay').classList.add('active');
+
+  /* ── Clear form ── */
+  ['res-name','res-phone','res-date','res-time','res-preorder'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('res-party').selectedIndex = 0;
+}
+</script>
+
+</body>
+</html>
